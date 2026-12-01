@@ -2,7 +2,7 @@
 <html lang="es" data-lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-38BOdWPxubkMoXrPj37yvwXGYBJVk8v1+usEDYxGv3Y='; style-src 'sha256-8YwkTfhKyq/BdfqledIGQ2w19KeRhrV2BrC7fxrRY1A='; font-src data:; img-src 'self' data:; connect-src 'none'; frame-src 'none'; media-src 'none'; manifest-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-38BOdWPxubkMoXrPj37yvwXGYBJVk8v1+usEDYxGv3Y='; style-src 'sha256-EjXoyAhKewGmfkoJcxJRIleEcBAv/53Q1DafNI50FkI='; font-src data:; img-src 'self' data:; connect-src 'none'; frame-src 'none'; media-src 'none'; manifest-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Carlos Santiago Plazas Medina – Analista de Pentesting</title>
@@ -276,6 +276,12 @@ html[data-lang="es"] [lang="en"], html[data-lang="en"] [lang="es"] { display: no
 @media (max-width: 920px) { .projects { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .proj { transition: none; } }
 @media print { .langsw, .download { display: none !important; } .proj { opacity: 1 !important; box-shadow: none; background: none; break-inside: avoid; } .projects { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- Columna izquierda sin barra propia: solo el panel del filtro queda fijo ---------- */
+.rail { position: static; max-height: none; overflow: visible; padding: 0; align-self: stretch; }
+.filter { position: sticky; top: 24px; }
+@media (max-height: 760px) { .filter { max-height: calc(100vh - 48px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--red-deep) transparent; } }
+@media (max-width: 920px) { .rail { align-self: auto; } .filter { position: relative; top: auto; max-height: none; overflow: visible; } }
 </style>
 </head>
 <body>
